@@ -1,7 +1,3 @@
-// ─────────────────────────────────────────────
-//  Site Data — edita todo aquí
-// ─────────────────────────────────────────────
-
 import type {
   NavItem,
   Project,
@@ -11,7 +7,6 @@ import type {
   SocialLink,
 } from "@/types";
 
-// ── Identidad ─────────────────────────────────
 export const SITE_OWNER = {
   firstName: "Cristóbal",
   lastName:  "Tapia Rojas",
@@ -26,14 +21,12 @@ export const SITE_OWNER = {
     "Este portafolio reúne algunos de los proyectos que he desarrollado durante mi formación, reflejando mi capacidad de aprendizaje, compromiso con la excelencia y entusiasmo por contribuir al desarrollo de soluciones innovadoras en la industria tecnológica."
   ],
   avatarUrl: "https://i.ibb.co/PZFN9j2J/photocv.png",
-  copyright: "2025 © Portafolio. Todos los derechos reservados.",
+  copyright: "2026 © Portafolio. Todos los derechos reservados.",
 };
 
-// ── Imagen de fondo Hero ──────────────────────
 export const HERO_BG_URL =
   "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=3840";
 
-// ── Navegación ────────────────────────────────
 export const NAV_ITEMS: NavItem[] = [
   { label: "INICIO",      icon: "🏠", href: "#home" },
   { label: "SOBRE MÍ",   icon: "👤", href: "#about" },
@@ -41,13 +34,11 @@ export const NAV_ITEMS: NavItem[] = [
   { label: "CONTACTO",   icon: "✉️", href: "#contact" },
 ];
 
-// ── Redes Sociales ────────────────────────────
 export const SOCIAL_LINKS: SocialLink[] = [
   { label: "GH", href: "https://github.com/cristobaltapiafr" },
   { label: "LI", href: "https://www.linkedin.com/in/crist%C3%B3bal-tapia-rojas-b78a4a412/" },
 ];
 
-// ── Información Personal ──────────────────────
 export const PERSONAL_INFO: PersonalInfo[] = [
   { label: "Nombre",        value: "Cristóbal Felipe Tapia Rojas" },
   { label: "Ubicación",     value: "Santiago, Chile" },
@@ -55,7 +46,6 @@ export const PERSONAL_INFO: PersonalInfo[] = [
   { label: "Disponibilidad",value: "Disponilidad inmediata" },
 ];
 
-// ── Habilidades ───────────────────────────────
 export const SKILLS: Skill[] = [
   { name: "React / Next.js",      pct: 65 },
   { name: "Node.js / Express",    pct: 55 },
@@ -63,7 +53,6 @@ export const SKILLS: Skill[] = [
   { name: "Html / CSS",           pct: 92 },
 ];
 
-// ── Proyectos ─────────────────────────────────
 export const PROJECTS: Project[] = [
   {
     emoji: "🛒",
@@ -91,7 +80,6 @@ export const PROJECTS: Project[] = [
   },
 ];
 
-// ── Información de Contacto ───────────────────
 export const CONTACT_INFO: ContactInfo[] = [
   { icon: "📍", label: "Ubicación", value: "Santiago, Chile" },
   { icon: "✉️", label: "Correo",    value: "cristobaltapia.fr@gmail.com" },
