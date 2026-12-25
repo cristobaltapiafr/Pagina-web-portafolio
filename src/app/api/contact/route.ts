@@ -99,8 +99,8 @@ ${mensaje}
     });
  
     if (!response.ok) {
-      const errorData = await response.json();
-      console.error("MailerSend error:", errorData);
+      const detail = await response.text();
+      console.error(`MailerSend error ${response.status}: ${detail}`);
       return NextResponse.json(
         { error: "No se pudo enviar el mensaje. Intenta más tarde." },
         { status: 500 }

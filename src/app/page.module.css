@@ -2,18 +2,8 @@
    page.module.css  —  shell del layout raíz
 ───────────────────────────────────────────── */
 
-.layout {
-  display: flex;
-  min-height: 100vh;
-}
+.main { margin-left: var(--sidebar-w); }
 
-.main {
-  margin-left: var(--sidebar-w);
-  flex: 1;
-  min-height: 100vh;
-}
-
-/* ── Responsive ─────────────────────────────── */
-@media (max-width: 768px) {
+@media (max-width: 900px) {
   .main { margin-left: 0; }
 }

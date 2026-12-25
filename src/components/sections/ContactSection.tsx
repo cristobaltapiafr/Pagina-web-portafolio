@@ -1,127 +1,85 @@
 // ─────────────────────────────────────────────
-//  ContactSection — formulario funcional
-//  Envía mensajes vía /api/contact → MailerSend
+//  ContactSection — datos de contacto y
+//  formulario conectado a la API route.
 // ─────────────────────────────────────────────
 
 "use client";
 
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
+import { PERSONAL_INFO, SOCIAL_LINKS } from "@/lib/data";
+import CopyEmail from "@/components/ui/CopyEmail";
+import SectionTitle from "@/components/ui/SectionTitle";
 import styles from "./ContactSection.module.css";
-import { CONTACT_INFO } from "@/lib/data";
 
 type Status = "idle" | "loading" | "success" | "error";
 
+const EMAIL = PERSONAL_INFO.find((i) => i.label === "Correo")!.value;
+
 export default function ContactSection() {
-  const [form, setForm]     = useState({ nombre: "", correo: "", mensaje: "" });
-  const [status, setStatus] = useState<Status>("idle");
+  const [status, setStatus]     = useState<Status>("idle");
   const [errorMsg, setErrorMsg] = useState("");
 
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => setForm({ ...form, [e.target.name]: e.target.value });
-
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const form = e.currentTarget;
     setStatus("loading");
-    setErrorMsg("");
 
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify(Object.fromEntries(new FormData(form))),
       });
-
-      const data = await res.json();
-
       if (!res.ok) {
-        setErrorMsg(data.error || "Ocurrió un error. Intenta de nuevo.");
+        const data = await res.json().catch(() => ({}));
+        setErrorMsg(data.error || "No se pudo enviar el mensaje. Intenta de nuevo.");
         setStatus("error");
         return;
       }
-
+      form.reset();
       setStatus("success");
-      setForm({ nombre: "", correo: "", mensaje: "" });
     } catch {
-      setErrorMsg("No se pudo conectar con el servidor.");
+      setErrorMsg("No hay conexión. Revisa tu internet e intenta de nuevo.");
       setStatus("error");
     }
   };
 
   return (
-    <section id="contact" className="section section-dark">
-      <h2 className="section-title">
-        Ponte en <span>Contacto</span>
-      </h2>
-      <div className="section-divider" />
+    <section id="contact" data-theme="dark" className={`section ${styles.contact}`}>
+      <SectionTitle text="Ponte en" accent="contacto" />
 
       <div className={styles.grid}>
-        {/* ── Info ── */}
-        <div>
-          <h3 className={styles.infoTitle}>Trabajemos Juntos</h3>
-
-          {CONTACT_INFO.map(({ icon, label, value }) => (
-            <div key={label} className={styles.contactItem}>
-              <span className={styles.contactIcon}>{icon}</span>
-              <div>
-                <div className={styles.contactLabel}>{label}</div>
-                <div className={styles.contactValue}>{value}</div>
-              </div>
-            </div>
-          ))}
+        <div className={styles.info}>
+          <p className={styles.lead}>Cuéntame qué tienes en mente y te respondo a tu correo.</p>
+          <a className={styles.email} href={`mailto:${EMAIL}`}>{EMAIL}</a>
+          <CopyEmail email={EMAIL} />
+          <div className={styles.social}>
+            {SOCIAL_LINKS.map((s) => (
+              <a key={s.label} href={s.href} target="_blank" rel="noreferrer">{s.label}</a>
+            ))}
+          </div>
         </div>
 
-        {/* ── Formulario ── */}
         <form className={styles.form} onSubmit={handleSubmit}>
-          <div className={styles.formGroup}>
-            <label htmlFor="nombre">Nombre</label>
-            <input
-              id="nombre" name="nombre" type="text"
-              placeholder="Tu nombre completo"
-              value={form.nombre} onChange={handleChange}
-              required
-            />
-          </div>
-
-          <div className={styles.formGroup}>
-            <label htmlFor="correo">Correo</label>
-            <input
-              id="correo" name="correo" type="email"
-              placeholder="tu@correo.com"
-              value={form.correo} onChange={handleChange}
-              required
-            />
-          </div>
-
-          <div className={styles.formGroup}>
-            <label htmlFor="mensaje">Mensaje</label>
-            <textarea
-              id="mensaje" name="mensaje"
-              placeholder="Cuéntame sobre tu proyecto..."
-              value={form.mensaje} onChange={handleChange}
-              required
-            />
-          </div>
-
-          {/* ── Feedback de estado ── */}
-          {status === "success" && (
-            <p style={{ color: "var(--accent)", fontWeight: 600 }}>
-              ✅ ¡Mensaje enviado! Me pondré en contacto contigo pronto.
-            </p>
-          )}
-          {status === "error" && (
-            <p style={{ color: "#e74c3c", fontWeight: 600 }}>
-              ❌ {errorMsg}
-            </p>
-          )}
-
-          <button
-            type="submit"
-            className="btn btn-primary"
-            disabled={status === "loading"}
-          >
-            {status === "loading" ? "Enviando…" : "Enviar Mensaje"}
+          <label>
+            Nombre
+            <input name="nombre" type="text" autoComplete="name" maxLength={100} required />
+          </label>
+          <label>
+            Correo
+            <input name="correo" type="email" autoComplete="email" maxLength={254} required />
+          </label>
+          <label>
+            Mensaje
+            <textarea name="mensaje" rows={6} maxLength={2000} required />
+          </label>
+          <button type="submit" className="btn btn-primary" disabled={status === "loading"}>
+            {status === "loading" ? "Enviando mensaje" : "Enviar mensaje"}
           </button>
+          <p role="status" className={status === "error" ? styles.error : styles.success}>
+            {status === "success" && "Mensaje enviado. Te responderé a tu correo."}
+            {status === "error" && errorMsg}
+          </p>
         </form>
       </div>
     </section>

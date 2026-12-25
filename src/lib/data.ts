@@ -1,8 +1,7 @@
 import type {
   NavItem,
   Project,
-  Skill,
-  ContactInfo,
+  SkillGroup,
   PersonalInfo,
   SocialLink,
 } from "@/types";
@@ -12,77 +11,78 @@ export const SITE_OWNER = {
   lastName:  "Tapia Rojas",
   roles: [
     "Desarrollador Full Stack",
-    "Ingeniero Frontend",
-    "Desarrollador Node.js",
+    "Desarrollador Freelance",
+    "Fundador de Alvrian",
   ],
   bio: [
-    "Soy Cristóbal Tapia, estudiante de Ingeniería Civil en Informática y Telecomunicaciones en la Universidad Diego Portales. Actualmente curso mi tercer año de carrera, etapa en la que he complementado mi formación académica con el desarrollo de proyectos tecnológicos orientados a resolver necesidades reales mediante soluciones digitales modernas y escalables.",
-    "Tengo un fuerte interés por el desarrollo de software, la inteligencia artificial y la creación de productos digitales con impacto. Me motiva asumir nuevos desafíos, aprender tecnologías emergentes y participar en iniciativas que me permitan continuar fortaleciendo mis habilidades técnicas y profesionales.",
-    "Este portafolio reúne algunos de los proyectos que he desarrollado durante mi formación, reflejando mi capacidad de aprendizaje, compromiso con la excelencia y entusiasmo por contribuir al desarrollo de soluciones innovadoras en la industria tecnológica."
+    "Soy Cristóbal Tapia Rojas, desarrollador web full stack. Trabajo como freelance y fundé Alvrian, mi estudio de desarrollo de sitios y aplicaciones web.",
+    "Voy camino a convertirme en ingeniero civil en Informática y Telecomunicaciones de la Universidad Diego Portales. Aplico lo que aprendo en proyectos reales: desde mejorar un sitio que ya existe hasta crear una herramienta a medida.",
+    "Soy un joven apasionado por el aprendizaje y la autosuperación. Cada proyecto que veas en este portafolio es un nuevo paso para seguir creciendo y mejorar mis conocimientos.",
   ],
-  avatarUrl: "https://i.ibb.co/PZFN9j2J/photocv.png",
+  avatarUrl: "/cristobal.webp",
   copyright: "2026 © Portafolio. Todos los derechos reservados.",
 };
 
-export const HERO_BG_URL =
-  "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=3840";
-
 export const NAV_ITEMS: NavItem[] = [
-  { label: "INICIO",      icon: "🏠", href: "#home" },
-  { label: "SOBRE MÍ",   icon: "👤", href: "#about" },
-  { label: "PORTAFOLIO", icon: "💼", href: "#portfolio" },
-  { label: "CONTACTO",   icon: "✉️", href: "#contact" },
+  { label: "Inicio",     icon: "home",    id: "home" },
+  { label: "Sobre mí",   icon: "user",    id: "about" },
+  { label: "Portafolio", icon: "folder",  id: "portfolio" },
+  { label: "Contacto",   icon: "mail",    id: "contact" },
 ];
 
 export const SOCIAL_LINKS: SocialLink[] = [
-  { label: "GH", href: "https://github.com/cristobaltapiafr" },
-  { label: "LI", href: "https://www.linkedin.com/in/crist%C3%B3bal-tapia-rojas-b78a4a412/" },
+  { label: "GitHub", href: "https://github.com/cristobaltapiafr" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/crist%C3%B3bal-tapia-rojas-b78a4a412/" },
 ];
 
 export const PERSONAL_INFO: PersonalInfo[] = [
   { label: "Nombre",        value: "Cristóbal Felipe Tapia Rojas" },
   { label: "Ubicación",     value: "Santiago, Chile" },
   { label: "Correo",        value: "cristobaltapia.fr@gmail.com" },
-  { label: "Disponibilidad",value: "Disponilidad inmediata" },
 ];
 
-export const SKILLS: Skill[] = [
-  { name: "React / Next.js",      pct: 65 },
-  { name: "Node.js / Express",    pct: 55 },
-  { name: "PostgreSQL",           pct: 45 },
-  { name: "Html / CSS",           pct: 92 },
+export const SKILLS: SkillGroup[] = [
+  { group: "Interfaces",     items: ["React", "Next.js", "Vue", "HTML", "CSS"] },
+  { group: "Servidor",       items: ["Node.js", "Express"] },
+  { group: "Bases de datos", items: ["PostgreSQL", "Supabase"] },
+  { group: "Herramientas",   items: ["TypeScript", "Git", "Vercel"] },
 ];
 
 export const PROJECTS: Project[] = [
   {
-    emoji: "🛒",
-    title: "Plataforma Web de Gestión de Pedidos Delivery para Supermercado",
-    desc: "Desarrollo de una plataforma web orientada a la gestión de pedidos delivery para un supermercado, permitiendo a los usuarios registrarse, autenticarse y realizar compras de manera segura mediante una interfaz intuitiva. El sistema incorpora una base de datos relacional para la administración de clientes, productos y pedidos, manteniendo la integridad y trazabilidad de la información.",
-    tags: ["Next.js", "PostgreSQL"],
+    title: "Alvrian",
+    desc: "Mi estudio de desarrollo web. Creé la marca y desarrollé su sitio: animaciones propias, formulario de cotización, contacto por WhatsApp y política de privacidad.",
+    tags: ["Next.js", "React", "JavaScript", "Emprendimiento"],
+    url: "https://alvrian.com",
+    image: "/proyectos/alvrian.webp",
   },
   {
-    emoji: "📊",
-    title: "Plataforma de Gestión de Alimentación Corporativa",
-    desc: "Aplicación web desarrollada para empresas y servicios de casino corporativo, permitiendo a los colaboradores seleccionar anticipadamente sus minutas de desayuno, almuerzo y cena según sus preferencias. La plataforma optimiza la planificación operativa, mejora la experiencia de los usuarios y facilita la gestión eficiente de la demanda alimentaria.",
-    tags: ["Flutter", "PostgreSQL", "Next.js"],
+    title: "Casinos Gourmet",
+    desc: "Sitio web de una empresa de alimentación corporativa, con sus servicios, solicitud de cotización, contacto por WhatsApp y postulación de trabajo. Recibí el proyecto avanzado y me encargué de refactorizarlo.",
+    tags: ["Vue", "Vite", "JavaScript", "Refactorización"],
+    url: "https://casinosgourmet.cl",
+    image: "/proyectos/casinos-gourmet.webp",
   },
   {
-    emoji: "🤖",
-    title: "CRM Inteligente con Agente de IA",
-    desc:  "Plataforma CRM diseñada para optimizar la gestión comercial mediante un panel centralizado de clientes, oportunidades y métricas de rendimiento. Integra un agente conversacional basado en inteligencia artificial capaz de asistir en la atención de clientes, automatizar consultas y apoyar la toma de decisiones comerciales en tiempo real.",
-    tags:  ["Html", "CSS", "OpenAI"],
+    title: "Rhaido",
+    desc: "Landing page para una productora, hecha por mí de principio a fin. Un diseño mínimo: el logo aparece de a poco sobre fondo negro y el correo de contacto queda a un clic.",
+    tags: ["HTML", "CSS", "Express"],
+    url: "https://rhaido.cl",
+    image: "/proyectos/rhaido.webp",
   },
   {
-    emoji: "💬",
-    title: "Generador de Códigos QR Adaptativo para Entornos Web",
-    desc: "Solución web responsiva para la creación y gestión de códigos QR dinámicos. Diseñada para integrarse en distintos servicios digitales, permite generar códigos optimizados para dispositivos móviles y facilitar el acceso rápido a información, enlaces y recursos digitales.",
-    tags: ["Node.js"],
+    title: "Pedidos online para minimarket",
+    desc: "Mi primer proyecto, desarrollado junto a Dante Libiot. Una plataforma web donde los clientes se registran, inician sesión y hacen sus pedidos con despacho a domicilio. Clientes, productos y pedidos se guardan en una base de datos en Supabase.",
+    tags: ["HTML", "CSS", "JavaScript", "Express", "Supabase"],
+    image: "/proyectos/minimarket.webp",
+  },
+  {
+    title: "Desarrollo frontend",
+    desc: "Trabajo como desarrollador freelance en una empresa de software que crea plataformas para distintos rubros. Participo en la migración, creación y auditoría de código, en equipo y con revisión de cada cambio.",
+    tags: ["Astro", "Preact", "Next.js", "TypeScript", "Trabajo en equipo"],
+    highlights: ["Migración", "Creación", "Auditoría"],
   },
 ];
 
-export const CONTACT_INFO: ContactInfo[] = [
-  { icon: "📍", label: "Ubicación", value: "Santiago, Chile" },
-  { icon: "✉️", label: "Correo",    value: "cristobaltapia.fr@gmail.com" },
-  { icon: "📞", label: "Teléfono",  value: "+56 9 3192 1030" },
-  { icon: "🌐", label: "Sitio Web", value: "Mi portafolio" },
-];
+// Foto de fondo del inicio (Unsplash)
+export const HERO_IMAGE = "https://images.unsplash.com/photo-1515879218367-8466d910aaa4";

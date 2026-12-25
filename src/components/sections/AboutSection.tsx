@@ -1,50 +1,46 @@
 // ─────────────────────────────────────────────
-//  AboutSection — biografía, info y barras de
-//  habilidades.
+//  AboutSection — biografía, datos y habilidades.
+//  La presentación se enciende palabra a palabra
+//  a medida que se baja.
 // ─────────────────────────────────────────────
 
+import type { CSSProperties } from "react";
+import SectionTitle from "@/components/ui/SectionTitle";
 import styles from "./AboutSection.module.css";
 import { SITE_OWNER, PERSONAL_INFO, SKILLS } from "@/lib/data";
 
 export default function AboutSection() {
+  const [intro, ...rest] = SITE_OWNER.bio;
+  const words = intro.split(" ");
+
   return (
     <section id="about" className="section section-dark">
-      <h2 className="section-title">
-        Sobre <span>Mí</span>
-      </h2>
-      <div className="section-divider" />
+      <SectionTitle text="Sobre" accent="mí" />
+
+      <p className={styles.intro}>
+        {words.map((word, i) => (
+          <span key={i} style={{ "--p": i / words.length } as CSSProperties}>{word} </span>
+        ))}
+      </p>
 
       <div className={styles.grid}>
-        {/* ── Bio + Info ── */}
-        <div>
-          {SITE_OWNER.bio.map((para, i) => (
-            <p key={i} className={styles.para}>{para}</p>
-          ))}
-
-          <div className={styles.infoGrid}>
+        <div className={styles.bio}>
+          {rest.map((para) => <p key={para}>{para}</p>)}
+          <dl className={styles.info}>
             {PERSONAL_INFO.map(({ label, value }) => (
-              <div key={label} className={styles.infoItem}>
-                <span className={styles.infoLabel}>{label}</span>
-                <span className={styles.infoValue}>{value}</span>
-              </div>
+              <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
             ))}
-          </div>
+          </dl>
         </div>
 
-        {/* ── Barras de Habilidades ── */}
-        <div>
-          {SKILLS.map(({ name, pct }) => (
-            <div key={name} className={styles.skillBar}>
-              <div className={styles.skillHeader}>
-                <span>{name}</span>
-                <span className={styles.skillPct}>{pct}%</span>
-              </div>
-              <div className={styles.skillTrack}>
-                <div className={styles.skillFill} style={{ width: `${pct}%` }} />
-              </div>
+        <dl className={styles.skills}>
+          {SKILLS.map(({ group, items }) => (
+            <div key={group}>
+              <dt>{group}</dt>
+              <dd>{items.join(", ")}</dd>
             </div>
           ))}
-        </div>
+        </dl>
       </div>
     </section>
   );

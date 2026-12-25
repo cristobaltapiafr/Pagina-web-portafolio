@@ -2,28 +2,26 @@
 //  Global Types
 // ─────────────────────────────────────────────
 
+export type IconName = "home" | "user" | "folder" | "mail" | "moon" | "sun";
+
 export interface NavItem {
   label: string;
-  icon: string;
-  href: string;
+  icon: IconName;
+  id: string;
 }
 
 export interface Project {
-  emoji: string;
   title: string;
   desc: string;
   tags: string[];
+  url?: string;
+  image?: string;
+  highlights?: string[];
 }
 
-export interface Skill {
-  name: string;
-  pct: number;
-}
-
-export interface ContactInfo {
-  icon: string;
-  label: string;
-  value: string;
+export interface SkillGroup {
+  group: string;
+  items: string[];
 }
 
 export interface PersonalInfo {

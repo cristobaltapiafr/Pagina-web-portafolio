@@ -66,3 +66,7 @@ Thumbs.db
 *.ntvs*
 *.njsproj
 *.sln
+
+
+# Comprimidos (pueden llevar .env.local)
+*.zip

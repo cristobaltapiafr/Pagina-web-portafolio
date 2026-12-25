@@ -15,8 +15,8 @@ const nextConfig: NextConfig = {
             key: "Content-Security-Policy",
             value: [
               "default-src 'self'",
-              "font-src 'self' https://fonts.gstatic.com",
-              "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+              "font-src 'self'",
+              "style-src 'self' 'unsafe-inline'",
               "img-src 'self' data: https:",
               "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
               "connect-src 'self' https://api.mailersend.com",
