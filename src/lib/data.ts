@@ -74,6 +74,7 @@ export const PROJECTS: Project[] = [
     title: "Pedidos online para minimarket",
     desc: "Mi primer proyecto, desarrollado junto a Dante Libiot. Una plataforma web donde los clientes se registran, inician sesión y hacen sus pedidos con despacho a domicilio. Clientes, productos y pedidos se guardan en una base de datos en Supabase.",
     tags: ["HTML", "CSS", "JavaScript", "Express", "Supabase"],
+    url: "https://proyecto-minimarket-frontend.vercel.app",
     image: "/proyectos/minimarket.webp",
     partner: { name: "Dante Libiot", href: "https://www.linkedin.com/in/dante-libiot-662315224/" },
   },

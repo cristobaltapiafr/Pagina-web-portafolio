@@ -83,6 +83,9 @@
   text-underline-offset: 6px;
 }
 
+/* Con los dos enlaces, van juntos al pie de la tarjeta */
+.partner + .link { margin-top: 0; }
+
 .partner:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
 
 /* El subrayado se vuelve a dibujar al pasar */
