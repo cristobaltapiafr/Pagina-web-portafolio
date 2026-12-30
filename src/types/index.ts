@@ -17,6 +17,8 @@ export interface Project {
   url?: string;
   image?: string;
   highlights?: string[];
+  /** Con quién se hizo; su enlace aparece solo si "href" tiene un valor. */
+  partner?: { name: string; href: string };
 }
 
 export interface SkillGroup {

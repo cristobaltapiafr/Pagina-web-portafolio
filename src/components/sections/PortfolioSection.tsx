@@ -37,6 +37,11 @@ export default function PortfolioSection() {
                 <div className={styles.tags}>
                   {project.tags.map((tag) => <span key={tag} className="tag">{tag}</span>)}
                 </div>
+                {project.partner?.href && (
+                  <a className={styles.partner} href={project.partner.href} target="_blank" rel="noopener noreferrer">
+                    LinkedIn de {project.partner.name}<span className="sr-only"> (se abre en otra pestaña)</span>
+                  </a>
+                )}
                 {project.url && (
                   <a className={styles.link} href={project.url} target="_blank" rel="noopener noreferrer">
                     Ver sitio<span className="sr-only"> de {project.title} (se abre en otra pestaña)</span>
